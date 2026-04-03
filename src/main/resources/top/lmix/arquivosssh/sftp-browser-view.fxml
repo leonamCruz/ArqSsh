@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            styleClass="app-root"
+            fx:controller="top.lmix.arquivosssh.controller.SftpBrowserController">
+    <top>
+        <VBox spacing="12">
+            <MenuBar>
+                <menus>
+                    <Menu text="Arquivo">
+                        <items>
+                            <MenuItem mnemonicParsing="false" onAction="#handleMenuBackToConnections" text="Desconectar e voltar"/>
+                            <MenuItem mnemonicParsing="false" onAction="#handleMenuExit" text="Sair"/>
+                        </items>
+                    </Menu>
+                    <Menu text="Servidor">
+                        <items>
+                            <MenuItem mnemonicParsing="false" onAction="#handleMenuRefreshAll" text="Atualizar arquivos e dashboard"/>
+                            <MenuItem mnemonicParsing="false" onAction="#handleMenuRefreshMetrics" text="Atualizar dashboard"/>
+                            <MenuItem mnemonicParsing="false" onAction="#handleMenuClearTerminal" text="Limpar terminal"/>
+                        </items>
+                    </Menu>
+                    <Menu text="Snippets">
+                        <items>
+                            <MenuItem mnemonicParsing="false" onAction="#handleMenuNewSnippet" text="Novo snippet"/>
+                            <MenuItem mnemonicParsing="false" onAction="#handleMenuEditSnippet" text="Editar snippet selecionado"/>
+                            <MenuItem mnemonicParsing="false" onAction="#handleMenuRunSnippet" text="Executar snippet selecionado"/>
+                            <MenuItem mnemonicParsing="false" onAction="#handleMenuDeleteSnippet" text="Excluir snippet selecionado"/>
+                            <MenuItem mnemonicParsing="false" onAction="#handleMenuReverseSnippets" text="Inverter ordem dos snippets"/>
+                        </items>
+                    </Menu>
+                    <Menu text="Ajuda">
+                        <items>
+                            <MenuItem mnemonicParsing="false" onAction="#handleMenuAbout" text="Sobre"/>
+                        </items>
+                    </Menu>
+                </menus>
+            </MenuBar>
+            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="header-bar">
+                <Label styleClass="header-title" text="Cliente SSH/SFTP"/>
+                <Label text="Conectado em:"/>
+                <Label fx:id="connectionLabel"/>
+                <Button fx:id="disconnectButton" id="disconnectButton" mnemonicParsing="false" onAction="#handleDisconnect" text="Desconectar"/>
+            </HBox>
+            <GridPane hgap="12" vgap="10" styleClass="panel-card">
+                <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label styleClass="metric-title" text="Uso de CPU"/>
+                    <ProgressBar fx:id="cpuProgressBar" prefWidth="300.0"/>
+                    <Label fx:id="cpuLabel" styleClass="metric-value" text="CPU 0%"/>
+                </VBox>
+                <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label styleClass="metric-title" text="Uso de RAM"/>
+                    <ProgressBar fx:id="memoryProgressBar" prefWidth="300.0"/>
+                    <Label fx:id="memoryLabel" styleClass="metric-value" text="RAM 0 / 0 MB"/>
+                </VBox>
+                <VBox spacing="6" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                    <Label styleClass="metric-title" text="Uso de Disco"/>
+                    <ProgressBar fx:id="diskProgressBar" prefWidth="300.0"/>
+                    <Label fx:id="diskLabel" styleClass="metric-value" text="Disco 0 / 0 MB"/>
+                </VBox>
+                <VBox spacing="6" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                    <Label styleClass="metric-title" text="Atualizacao automatica"/>
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Spinner fx:id="metricsRefreshSpinner" editable="true" prefWidth="110.0"/>
+                        <Button fx:id="applyMetricsRefreshButton" mnemonicParsing="false" onAction="#handleApplyMetricsRefreshInterval" text="Aplicar"/>
+                    </HBox>
+                    <Label styleClass="metric-value" text="Intervalo em segundos"/>
+                </VBox>
+            </GridPane>
+        </VBox>
+    </top>
+    <center>
+        <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="Arquivos">
+                    <BorderPane>
+                        <center>
+                            <SplitPane dividerPositions="0.5">
+                                <items>
+                                    <VBox spacing="8" styleClass="panel-card">
+                                        <padding>
+                                            <Insets bottom="12" left="12" right="8" top="8"/>
+                                        </padding>
+                                        <Label styleClass="section-title" text="Painel local"/>
+                                        <HBox spacing="8">
+                                            <Button fx:id="localUpButton" mnemonicParsing="false" onAction="#handleLocalUp" text="Subir"/>
+                                            <Button fx:id="localRefreshButton" mnemonicParsing="false" onAction="#handleLocalRefresh" text="Atualizar"/>
+                                            <TextField fx:id="localPathField" onAction="#handleLocalPathEntered" HBox.hgrow="ALWAYS"/>
+                                        </HBox>
+                                        <ListView fx:id="localListView" VBox.vgrow="ALWAYS"/>
+                                    </VBox>
+                                    <VBox spacing="8" styleClass="panel-card">
+                                        <padding>
+                                            <Insets bottom="12" left="8" right="12" top="8"/>
+                                        </padding>
+                                        <Label styleClass="section-title" text="Painel remoto"/>
+                                        <HBox spacing="8">
+                                            <Button fx:id="remoteUpButton" mnemonicParsing="false" onAction="#handleRemoteUp" text="Subir"/>
+                                            <Button fx:id="remoteRefreshButton" mnemonicParsing="false" onAction="#handleRemoteRefresh" text="Atualizar"/>
+                                            <TextField fx:id="remotePathField" onAction="#handleRemotePathEntered" HBox.hgrow="ALWAYS"/>
+                                        </HBox>
+                                        <ListView fx:id="remoteListView" VBox.vgrow="ALWAYS"/>
+                                    </VBox>
+                                </items>
+                            </SplitPane>
+                        </center>
+                    </BorderPane>
+                </Tab>
+                <Tab text="Terminal">
+                    <SplitPane dividerPositions="0.27">
+                        <items>
+                            <VBox spacing="8" styleClass="panel-card">
+                                <padding>
+                                    <Insets bottom="12" left="12" right="8" top="8"/>
+                                </padding>
+                                <Label styleClass="section-title" text="Snippets de comandos"/>
+                                <ListView fx:id="snippetsListView" VBox.vgrow="ALWAYS"/>
+                                <VBox spacing="8">
+                                    <Button fx:id="runSnippetButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleRunSelectedSnippet" text="Executar selecionado"/>
+                                    <Button fx:id="addSnippetButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleAddSnippet" text="Novo snippet"/>
+                                    <Button fx:id="editSnippetButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleEditSelectedSnippet" text="Editar snippet"/>
+                                    <Button fx:id="deleteSnippetButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleDeleteSelectedSnippet" text="Excluir snippet"/>
+                                    <Button fx:id="reverseSnippetsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleReverseSnippetOrder" text="Inverter ordem"/>
+                                </VBox>
+                            </VBox>
+                            <VBox spacing="8" styleClass="panel-card">
+                                <padding>
+                                    <Insets bottom="12" left="8" right="12" top="8"/>
+                                </padding>
+                                <Label styleClass="section-title" text="Terminal interativo"/>
+                                <StackPane fx:id="terminalContainer" styleClass="terminal-host" VBox.vgrow="ALWAYS"/>
+                                <HBox spacing="8">
+                                    <TextField fx:id="terminalInputField" onAction="#handleSendTerminalCommand" promptText="Digite um comando e pressione Enter" HBox.hgrow="ALWAYS"/>
+                                    <Button fx:id="sendTerminalButton" mnemonicParsing="false" onAction="#handleSendTerminalCommand" text="Enviar"/>
+                                    <Button fx:id="clearTerminalButton" mnemonicParsing="false" onAction="#handleClearTerminal" text="Limpar"/>
+                                </HBox>
+                            </VBox>
+                        </items>
+                    </SplitPane>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="footer-bar">
+            <ProgressIndicator fx:id="busyIndicator" prefHeight="18" prefWidth="18"/>
+            <Label fx:id="statusLabel" styleClass="status-label" text="Pronto."/>
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            styleClass="app-root"
+            fx:controller="top.lmix.arquivosssh.controller.RemoteEditorController">
+    <top>
+        <VBox spacing="8" styleClass="panel-card">
+            <Label styleClass="section-title" text="Editor de arquivo remoto"/>
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <TextField fx:id="remotePathField" editable="false" HBox.hgrow="ALWAYS"/>
+                <Label fx:id="syntaxModeLabel" styleClass="metric-value" text="Texto simples"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <StackPane fx:id="editorContainer" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets bottom="10" left="12" right="12" top="0"/>
+            </BorderPane.margin>
+        </StackPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="footer-bar">
+            <Label fx:id="statusLabel" styleClass="status-label" text="Pronto."/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button fx:id="saveButton" mnemonicParsing="false" onAction="#handleSave" text="Salvar"/>
+            <Button fx:id="closeButton" mnemonicParsing="false" onAction="#handleClose" text="Fechar"/>
+        </HBox>
+    </bottom>
+</BorderPane>

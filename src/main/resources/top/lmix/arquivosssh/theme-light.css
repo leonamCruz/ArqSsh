@@ -1,0 +1,118 @@
+.root {
+    -fx-background-color: linear-gradient(to bottom, #f5f7fb 0%, #edf2f8 100%);
+}
+
+.menu-bar {
+    -fx-background-color: rgba(255,255,255,0.96);
+    -fx-border-color: #d7e1ee;
+    -fx-padding: 4px 8px 4px 8px;
+}
+
+.menu-bar .label {
+    -fx-text-fill: #213041;
+}
+
+.header-bar {
+    -fx-background-color: linear-gradient(to right, rgba(255,255,255,0.98), rgba(232,241,252,0.96));
+    -fx-border-color: #d7e1ee;
+}
+
+.footer-bar,
+.panel-card,
+.tab-pane > .tab-content-area {
+    -fx-background-color: rgba(255,255,255,0.93);
+    -fx-border-color: #d7e1ee;
+}
+
+.label {
+    -fx-text-fill: #233244;
+}
+
+.header-title,
+.section-title,
+.connection-title,
+.file-name,
+.metric-title {
+    -fx-text-fill: #16202d;
+}
+
+.metric-value,
+.status-label,
+.connection-meta,
+.file-meta {
+    -fx-text-fill: #607388;
+}
+
+.button,
+.menu-button {
+    -fx-background-color: #e9eff8;
+    -fx-border-color: #d0dceb;
+    -fx-text-fill: #1d2936;
+}
+
+.button:hover,
+.menu-button:hover {
+    -fx-background-color: #dfe9f6;
+}
+
+.text-field,
+.password-field,
+.combo-box,
+.spinner,
+.text-area,
+.list-view,
+.terminal-host,
+.code-editor,
+.virtualized-scroll-pane,
+.tab-pane > .tab-content-area {
+    -fx-background-color: #fdfefe;
+    -fx-border-color: #d0dceb;
+    -fx-text-fill: #182433;
+}
+
+.text-area .content,
+.code-editor {
+    -fx-background-color: #fdfefe;
+}
+
+.terminal-host {
+    -fx-background-color: #fdfefe;
+    -fx-border-color: #d0dceb;
+}
+
+.list-cell:filled:selected,
+.list-cell:filled:selected:hover {
+    -fx-background-color: #dbe9ff;
+}
+
+.list-cell:filled:hover {
+    -fx-background-color: #eef4ff;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: #e9eff8;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: #dbe9ff;
+}
+
+.connection-icon,
+.file-icon {
+    -fx-text-fill: #2c6bed;
+}
+
+.progress-indicator,
+.progress-bar {
+    -fx-accent: #2c6bed;
+    -fx-progress-color: #2c6bed;
+}
+
+#disconnectButton {
+    -fx-background-color: #d84d45;
+    -fx-border-color: #cc4139;
+}
+
+#disconnectButton:hover {
+    -fx-background-color: #c73f37;
+}
